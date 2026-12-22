@@ -74,7 +74,15 @@ function renderizar() {
         </div>
       </div>`;
   }).join("");
-}
+}todosProdutos = json.table.rows
+  .slice(1)
+  .map(r => ({
+    imagem: r.c[0]?.v || "",
+    nome: r.c[1]?.v || "",
+    categoria: (r.c[2]?.v || "").toLowerCase(),
+    preco: r.c[3]?.v || 0
+  }))
+  .filter(p => p.nome && p.nome !== "nome");
 
 // Eventos
 document.getElementById("busca").addEventListener("input", e => {
