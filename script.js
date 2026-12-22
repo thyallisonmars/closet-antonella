@@ -19,15 +19,15 @@ async function carregarProdutos() {
     const texto = await res.text();
     const json = JSON.parse(texto.substring(texto.indexOf("{"), texto.lastIndexOf("}") + 1));
 
-    // Linhas: colunas esperadas -> A=imagem, B=nome, C=categoria, D=preco
-    todosProdutos = json.table.rows
-      .map(r => ({
-        imagem: r.c[0]?.v || "",
-        nome: r.c[1]?.v || "",
-        categoria: (r.c[2]?.v || "").toLowerCase(),
-        preco: r.c[3]?.v || 0
-      }))
-      .filter(p => p.nome);
+   todosProdutos = json.table.rows
+  .slice(1)
+  .map(r => ({
+    imagem: r.c[0]?.v || "",
+    nome: r.c[1]?.v || "",
+    categoria: (r.c[2]?.v || "").toLowerCase(),
+    preco: r.c[3]?.v || 0
+  }))
+  .filter(p => p.nome && p.nome !== "nome");
 
     renderizar();
   } catch (e) {
